@@ -6,14 +6,14 @@ jobs:
   echo-hello:
     run-on: ubuntu-latest
     steps:
-      -name: Say hello
-       run: echo "Hello, World!"
+      - name: Say hello
+        run: echo "Hello, World!"
   echo-goodbye:
     run-on: ubuntu-latest
     steps:
-      -name: Failed step
-       run: |
+      - name: Failed step
+        run: |
          echo "I will fail"
          exit 1    
-      -name: Say goodbye
-       run: echo "Goodbye!"
+      - name: Say goodbye
+        run: echo "Goodbye!"
