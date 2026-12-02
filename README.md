@@ -1,1 +1,1 @@
-Repository containing all examples and notes for the GitHub Actions course. pr-test-1B
+Repository containing all examples and notes for the GitHub Actions course. CLOSE pr-test-1
