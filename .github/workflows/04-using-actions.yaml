@@ -2,12 +2,16 @@ name: 04 - Using Actions
 
 on: push
 
-job:
-  name: build
-  runs-on: ubuntu-latest
-  Steps:
-    name: Checkout Code
-      git clone https://github.com/mlgayhart88/git-actions-course .
-    name: Printing Folders
-      git rev-parse --show-toplevel
-    #name: Setup Node
+jobs:
+  build:
+    runs-on: ubuntu-latest
+        
+    steps:
+      - name: Checkout Code
+        run:
+          git clone https://github.com/mlgayhart88/git-actions-course .
+    steps:
+      - name: Printing Folders
+                run:
+                  git rev-parse --show-toplevel
+      #- name: Setup Node
