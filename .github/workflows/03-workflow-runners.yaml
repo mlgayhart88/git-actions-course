@@ -22,6 +22,7 @@ jobs:
   #   runs-on: macos-latest
   #   steps:
   #     - name: Show OS
+  #       shell: bash
   #       run:  |
   #         echo "This job is running on an MacOS runner."
   #         echo "Runner OS: $RUNNER_OS"      
