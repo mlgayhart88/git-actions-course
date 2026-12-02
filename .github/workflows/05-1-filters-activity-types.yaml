@@ -1,10 +1,12 @@
 name: 05 - 1 - Event Filter and Activity Types
 
-on:
-  pull_request:
-    types: [opened, synchronize]
-    branches:
-      - main
+on: workflow_dispatch
+
+# on:
+#   pull_request:
+#     types: [opened, synchronize]
+#     branches:
+#       - main
 
 jobs:
   echo:
