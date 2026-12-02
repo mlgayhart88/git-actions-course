@@ -5,13 +5,8 @@ on: push
 jobs:
   build:
     runs-on: ubuntu-latest
-        
     steps:
       - name: Checkout Code
-        run:
-          git clone https://github.com/mlgayhart88/git-actions-course .
-    steps:
+        uses: actions/checkout@v7.0.1
       - name: Printing Folders
-                run:
-                  git rev-parse --show-toplevel
-      #- name: Setup Node
+        run: ls
