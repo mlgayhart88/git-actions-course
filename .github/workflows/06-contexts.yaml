@@ -1,6 +1,6 @@
 name: 06 - Contexts
 
-on: [push, workflow_dispatch]
+on: push
 
 jobs:
   echo-data:
@@ -15,5 +15,6 @@ jobs:
           echo "Workflow: ${{ github.workflow }}"
           echo "Run ID: ${{ github.run_id }}"
           echo "Run number: ${{ github.run_number }}"
-      # - name: Retrieve Variable
-      #   run: echo "My vars: ${{ env.MY_VAR }}" 
+      - name: Retrieve Variable
+        run: |
+          echo "Variable value: ${{ env.MY_VAR }}" 
