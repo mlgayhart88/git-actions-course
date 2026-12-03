@@ -1,4 +1,5 @@
 name: 07 - Using Expressions
+#run-name: 07 - Using Expressions | DEBUG - ${{ inputs.debug == true 'ON' || 'OFF' }}
 
 on:
   push:
@@ -13,15 +14,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: "[debug] Print start-up data"
-        if: ${{ inputs.debug }} = true
+        if: ${{ inputs.debug }}
         run: |
           echo "Triggered by: ${{github.event_name}}"
-          echo "Branch: ${{github.branch_name}}"
+          echo "Branch: ${{github.ref}}"
           echo "Commit SHA: ${{github.sha}}"
-          echo "Runner OS: ${{github.Runner_OS}}"
-
+          echo "Runner OS: ${{.runner.os}}"
       - name: "[debug] Print when triggered"
-        if: ${{ inputs.debug == true && github.ref_name == 'main' }}
+        if: ${{ inputs.debug && github.ref == 'refs/heads/main' }}
         run: |
           echo "I was triggered from main"
 
