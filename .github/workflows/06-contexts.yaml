@@ -48,4 +48,4 @@ jobs:
       - name: Print Env Variables
         run: |
           echo "Workflow env: $MY_WORKFLOW_VAR"
-          echo "Workflow env: $env.MY_OVERWRITTEN_VAR"
+          echo "Workflow env: $MY_OVERWRITTEN_VAR"
