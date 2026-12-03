@@ -15,5 +15,5 @@ jobs:
           echo "Workflow: ${{ github.workflow }}"
           echo "Run ID: ${{ github.run_id }}"
           echo "Run number: ${{ github.run_number }}"
-      - name: Retrieve Variable
-        run: echo "My vars: ${{ envvars.MY_VARIABLE }}" 
+      # - name: Retrieve Variable
+      #   run: echo "My vars: ${{ env.MY_VAR }}" 
