@@ -16,4 +16,4 @@ job:
         echo "Run ID: ${{GITHUB_RUN_ID}}"
         echo "Run number: ${{GITHUB_RUN_NUMBER}}"
     - name: Retrieve Variable
-      run: echo "Event name: ${{ env.MY_VARIABLE }}"                                  
+      run: echo "My Variables: ${{ env.MY_VARIABLE }}"                                  
