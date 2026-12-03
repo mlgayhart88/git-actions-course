@@ -19,10 +19,12 @@ jobs:
           echo "Branch: ${{github.branch_name}}"
           echo "Commit SHA: ${{github.sha}}"
           echo "Runner OS: ${{github.Runner_OS}}"
-      - name [debug] Print when triggered
-        if ${{inputs.debug}} = true and ${{github.branch_name}} = main
+
+      - name: "[debug] Print when triggered"
+        if: ${{ inputs.debug && github.branch_name == 'main' }}
         run: |
           echo "I was triggered from main"
-      - name Greeting
+
+      - name: Greeting
         run: |
           echo "Hello, world"          
