@@ -4,9 +4,9 @@ run-name: 06 - Context | DEBUG - ${{imputs.debug}}
 on: 
   push:
   workflow_dispatch:
-    inputs:
-      debug:
-        type: boolean
+    # inputs:
+    #   debug:
+    #     type: boolean
         default: false
 
 jobs:
