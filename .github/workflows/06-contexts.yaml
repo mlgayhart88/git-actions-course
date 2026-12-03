@@ -1,8 +1,13 @@
 name: 06 - Contexts
-run-name: My custome workflow run name -${{runner.os}}
+run-name: 06 - Context | DEBUG - ${{imputs.debug}}
+
 on: 
   push:
   workflow_dispatch:
+    inputs:
+      debug:
+        type: boolean
+        default: false
 
 jobs:
   echo-data:
