@@ -30,11 +30,11 @@ jobs:
       echo "Job env var: ${{ env.JOB_VAR }}"
       echo "Workflow env var: ${{ env.WORKFLOW_VAR }}"
       echo "Overwritten: ${{ env.OVERWRITTEN }}"
-    - name: Overwritten Job Variable
-    env:
-      OVERWRITTEN: 'I have been overwritten at the step level'
-      run |
-      echo "Overwritten: ${{ env.OVERWRITTEN }}"
+    # - name: Overwritten Job Variable
+    # env:
+    #   OVERWRITTEN: 'I have been overwritten at the step level'
+    #   run |
+    #   echo "Overwritten: ${{ env.OVERWRITTEN }}"
       
       
   
