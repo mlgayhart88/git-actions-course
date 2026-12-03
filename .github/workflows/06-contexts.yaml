@@ -2,18 +2,18 @@ name: 06 - Contexts
 
 on: [push, workflow_dispatch]
 
-job:
+jobs:
   echo-data:
-  runs-on: ubuntu-latest
-  steps:
-    - name: Display Information
-      run: |
-        echo "Event name: ${{GITHUB_EVENT_NAME}}"
-        echo "Ref: ${{GITHUB_REF}}"
-        echo "SHA: ${{GITHUB_SHA}}"
-        echo "Actor: ${{GITHUB_TRIGGERING_ACTOR}}"
-        echo "Workflow: ${{GITHUB_WORKFLOW}}"
-        echo "Run ID: ${{GITHUB_RUN_ID}}"
-        echo "Run number: ${{GITHUB_RUN_NUMBER}}"
-    - name: Retrieve Variable
-      run: echo "My Variables: ${{ env.MY_VARIABLE }}"                                  
+    runs-on: ubuntu-latest
+    steps:
+      - name: Display Information
+        run: |
+          echo "Event name: ${{ github.event_name }}"
+          echo "Ref: ${{ github.ref }}"
+          echo "SHA: ${{ github.sha }}"
+          echo "Actor: ${{ github.triggering_actor }}"
+          echo "Workflow: ${{ github.workflow }}"
+          echo "Run ID: ${{ github.run_id }}"
+          echo "Run number: ${{ github.run_number }}"
+      - name: Retrieve Variable
+        run: echo "My vars: ${{ env.MY_VARIABLE }}"
