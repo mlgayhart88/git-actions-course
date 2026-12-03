@@ -21,7 +21,7 @@ jobs:
           echo "Runner OS: ${{github.Runner_OS}}"
 
       - name: "[debug] Print when triggered"
-        if: ${{ inputs.debug == true && github.branch_name == 'main' }}
+        if: ${{ inputs.debug == true && github.ref_name == 'main' }}
         run: |
           echo "I was triggered from main"
 
