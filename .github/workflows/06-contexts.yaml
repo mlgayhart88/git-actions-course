@@ -1,0 +1,19 @@
+name: 06 - Contexts
+
+on: [push, workflow_dispatch]
+
+job:
+  echo-data:
+  runs-on: ubuntu-latest
+  steps:
+    - name: Display Information
+      run: |
+        echo "Event name: ${{GITHUB_EVENT_NAME}}"
+        echo "Ref: ${{GITHUB_REF}}"
+        echo "SHA: ${{GITHUB_SHA}}"
+        echo "Actor: ${{GITHUB_TRIGGERING_ACTOR}}"
+        echo "Workflow: ${{GITHUB_WORKFLOW}}"
+        echo "Run ID: ${{GITHUB_RUN_ID}}"
+        echo "Run number: ${{GITHUB_RUN_NUMBER}}"
+    - name: Retrieve Variable
+      run: echo "Event name: ${{ env.MY_VARIABLE }}"                                  
