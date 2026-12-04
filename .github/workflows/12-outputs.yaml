@@ -8,6 +8,7 @@ on:
         options:
           - success
           - failure
+        default: success
         
 jobs:
   build:
