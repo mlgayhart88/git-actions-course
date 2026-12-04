@@ -9,7 +9,7 @@ on:
         default: true
   
   jobs:
-    lint build:
+    lint-build:
       runs-on: ubuntu-latest
       steps:
         - name: Lint and Build
