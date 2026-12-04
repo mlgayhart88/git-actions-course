@@ -1,0 +1,49 @@
+name: 10 - Controlling the Execution Flow
+
+on:
+  workflow_dispatch:
+    inputs:
+        name: pass-unit-tests
+        inputs: boolen
+        default: false
+  
+  jobs:
+    - name: lint-build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lint and Build
+        run: echo "Linting and building project"
+    - name: unit-test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Running unit tests
+        run: echo "Running  tests..."
+      - name: Failing tests
+        if: ${{ input.pass-unit-tests == false }}
+        run: exit 1
+    - name: deploy-nonprod
+    runs-on: ubuntu-latest
+    if: ${{ step.lint-build && step.unit-test == success() }}
+    steps:
+      - name: Deploying to nonprod
+      run: echo "Deploying to nonprod..."
+    - name: e2e-tests
+    runs-on: ubuntu-latest
+    if: ${{ step.deploy.nonprod == success() }}
+    steps:
+      - name: Running E2E tests
+      run: echo "Running E2E tests"
+    - name: load-tests
+    runs-on: ubuntu-latest
+    if: ${{ step.deploy.nonprod == success() }}
+    steps:
+      - name: Running load tests
+      run: echo "Running load tests"
+    - name: deploy-prod
+    runs-on: ubuntu-latest
+    if: ${{ step.e2e-tests && load-tests == success() }}
+    steps:
+      - name: Deploying to prod
+      run: echo "RDeploying to prod..."      
+        
+    
