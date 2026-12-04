@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       pass-unit-tests:
-        type: boolen
+        type: boolean
         description: Wheater unit tests will pass or not
         default: true
   
