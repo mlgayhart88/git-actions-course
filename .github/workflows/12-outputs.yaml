@@ -18,8 +18,8 @@ jobs:
       - name: Print GITHUB_OUTPUT path
         run: echo "$GITHUB_OUTPUT"
       - name: Build
-      id: build
-      run: echo "status=success" >> "$GITHUB_OUTPUT"     
+        id: build
+        run: echo "status=success" >> "$GITHUB_OUTPUT"     
     
   deploy:
     runs-on: ubuntu-latest
