@@ -34,8 +34,8 @@ jobs:
       - name: Calculate cache key
         id: cache-key
         with:
-        run: |
-          echo "CACHE_KEY=deps-node-modules-${{ hashFiles('13-caching/react-app/package-lock.json') }}" >> "$GITHUB_OUTPUT"
+          run: |
+            echo "CACHE_KEY=deps-node-modules-${{ hashFiles('13-caching/react-app/package-lock.json') }}" >> "$GITHUB_OUTPUT"
       - name: Download cached dependencies
         uses: actions/cache@v6
         if: ${{ inputs.use-cache }}
