@@ -31,7 +31,7 @@ jobs:
           node-version: ${{ inputs.node-version }}
       - name: Download cached dependencies
         uses: actions/cache@v6
-        if: ${{ input.use-cache }}
+        if: ${{ inputs.use-cache }}
         id: cache
         with:
           path: 13-caching/react-app/node-modules
