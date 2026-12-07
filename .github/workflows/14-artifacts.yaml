@@ -21,7 +21,7 @@ jobs:
         id: cache
         with:
           path: 14-artifacts/react-app/node_modules
-          key: deps-node-node_modules-${{ hashFiles(14-artifacts/react-app/package-lock.json) }} 
+          key: deps-node-node_modules-${{ hashFiles('14-artifacts/react-app/package-lock.json') }} 
       - name: Install Dependencies
         if: steps.cache.outputs.cache-hit != 'true'
         run: npm ci
