@@ -10,7 +10,7 @@ on:
       node-version:
         description: Node version
         type: choice
-        option:
+        options:
           - 25.x
           - 26.x
           - 27.x
