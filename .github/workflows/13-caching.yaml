@@ -13,7 +13,7 @@ on:
         options:
           - 20.x
           - 23.x
-          - 24.x
+          - 24
         default: 24        
         
 jobs:
