@@ -18,7 +18,7 @@ on:
         
 jobs:
   install-deps:
-    runs-on: umbuntu-latest
+    runs-on: ubuntu-latest
     defaults:
       run: 
         working-directory: 13-caching/react-app
@@ -47,7 +47,7 @@ jobs:
         run: npm ci
 
   lint-test:
-    runs-on: umbuntu-latest
+    runs-on: ubuntu-latest
     needs: install-deps
     defaults:
       run: 
@@ -72,7 +72,7 @@ jobs:
         run: echo "Linting..."
 
   build:
-    runs-on: umbuntu-latest
+    runs-on: ubuntu-latest
     needs: install-deps
     defaults:
       run: 
