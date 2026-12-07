@@ -11,12 +11,12 @@ on:
 jobs:
   build:
     runs-on: umbuntu-latest
-    # defaults:
-    #   run: 
-    #     working-directory: 13-caching/react-app
-    # steps:
-    #   - name: Checkout Code
-    #     uses: actions/checkout@v7.0.1
+    defaults:
+      run: 
+        working-directory: 13-caching/react-app
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7.0.1
     #   - name: Setup Node
     #     uses: actions/setup-node@v7
     #     with:
