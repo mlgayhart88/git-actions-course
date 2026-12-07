@@ -43,7 +43,7 @@ jobs:
           path: 13-caching/react-app/node-modules
           key: ${{ steps.cache-key.outputs.CACHE_KEY }}   
       - name: Install dependencies
-        if: seps.cache.outputs.cache-hit != 'true'
+        if: steps.cache.outputs.cache-hit != 'true'
         run: npm ci
 
   lint-test:
