@@ -14,7 +14,7 @@ on:
           - 20.x
           - 23.x
           - 24.x
-        default: 24.x        
+        default: '24'        
         
 jobs:
   install-deps:
