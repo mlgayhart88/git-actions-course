@@ -11,6 +11,7 @@ on:
 jobs:
   build:
     runs-on: umbuntu-latest
+    defaults:
     run: 
     working-directory: 13-caching/react-app
     steps:
