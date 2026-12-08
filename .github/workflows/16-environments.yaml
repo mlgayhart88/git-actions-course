@@ -5,13 +5,13 @@ on:
   workflow_dispatch:
     inputs: 
       target-env:
-        type: environments
+        type: environment
         default: staging
 
 jobs:
   echo:
     runs-on: ubuntu-latest
-    environments: ${{ inputs.target-env }}
+    environment: ${{ inputs.target-env }}
     env:
       my-env-value: ${{ vars.MY_ENV_VALUE || 'default value' }}
     steps:
