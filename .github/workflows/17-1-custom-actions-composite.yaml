@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4 
       - name: Setup Node and NPM Dependencies
-        uses: ./workspaces/git-actions-course/.github/actons/composite-cache-deps
+        uses: /mlgayhart88/git-actions-course/workspaces/git-actions-course/.github/actons/composite-cache-deps
         # uses: ${{actions-dir}}/composite-cache-deps
         with:
           node-version: '24.x'
