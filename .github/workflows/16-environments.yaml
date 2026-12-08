@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs: 
       target-env:
-        type: enviroments
+        type: environments
         default: staging
 
 jobs:
