@@ -11,7 +11,7 @@ on:
 jobs:
   echo:
     runs-on: ubuntu-latest
-    environments: ${{ inputs.target-env}}
+    environments: ${{ inputs.target-env }}
     env:
       my-env-value: ${{ vars.MY_ENV_VALUE || 'default value' }}
     steps:
