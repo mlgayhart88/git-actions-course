@@ -15,7 +15,7 @@ jobs:
           - windows-latest
         include: 
           - os: ubuntu-latest
-            node-version: 16x
+            node-version: 27.x
           - os: ubuntu-latest
             node-version: 21.x
             tag: experimental
