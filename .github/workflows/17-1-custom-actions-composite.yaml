@@ -1,5 +1,5 @@
 name: 17 - 1 - Custom Actions - Composite 
-run-name: 17 - 1 - Custom Actions - Composite | env - ${{ target-env }}
+# run-name: 17 - 1 - Custom Actions - Composite | env - ${{ target-env }}
        
 on:
   workflow_dispatch:
