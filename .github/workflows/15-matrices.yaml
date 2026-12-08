@@ -5,17 +5,18 @@ on:
 
 jobs:
   backwards-compatibility:
-  name: ${{ matrix.os }}-${{ matrix.node-version }}
-  runs-on: ${{ matrix.os }}
-  strategy:
-    matrix:
-      node-version: [18.x, 20.x, 21.x]
-      os:
-        - ubuntu-latest
-        - windows-latest
-  steps:
-    - name: Setup node
-      uses: actions/setup-node@v3
-      with: ${{ matrix.node-version }}        
-    - name: Perform some test
-      run: echo "Running tests on OS ${{ matrix.os }} and NodeJS ${{ matrix.node-version }}"
+    name: ${{ matrix.os }}-${{ matrix.node-version }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x, 21.x]
+        os:
+          - ubuntu-latest
+          - windows-latest
+    steps:
+      - name: Setup node
+        uses: actions/setup-node@v3
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Perform some test
+        run: echo "Running tests on OS ${{ matrix.os }} and NodeJS ${{ matrix.node-version }}"
