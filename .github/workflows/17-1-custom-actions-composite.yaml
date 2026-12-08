@@ -21,7 +21,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4 
       - name: Setup Node and NPM Dependencies
-        uses: /.github/actons/composite-cache-deps
+        run: |
+          ls -l
+          pwd
+        uses: ../.github/actons/composite-cache-deps
         with:
           node-version: '24.x'
           working-dir: ${{ env.working-directory }}                 
