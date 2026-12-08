@@ -10,7 +10,8 @@ on:
     #       - prod
 
 env:
-  working-directory: 17-custom-actions/react-app   
+  working-directory: 17-custom-actions/react-app
+  # actions-dir: /workspaces/git-actions-course/.github/actons   
 
 jobs:
   build:
@@ -21,7 +22,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4 
       - name: Setup Node and NPM Dependencies
-        uses: .github/actons/composite-cache-deps
+        uses: ./workspaces/git-actions-course/.github/actons/composite-cache-deps
+        # uses: ${{actions-dir}}/composite-cache-deps
         with:
           node-version: '24.x'
           working-dir: ${{ env.working-directory }}                 
