@@ -21,9 +21,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4 
       - name: Setup Node and NPM Dependencies
-        uses: ./.github/actions/composite-cache-deps
+        uses: ./.github/actons/composite-cache-deps
         with:
-          node-version: 24.x
+          node-version: '24.x'
           working-dir: ${{ env.working-directory }}                 
       - name: test 
         run: npm run test
