@@ -1,4 +1,4 @@
-name: 16 - Working with Enviroments
+name: 16 - Working with Environments
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ on:
 jobs:
   echo:
     runs-on: ubuntu-latest
-    enviroments: ${{ inputs.target-env}}
+    environments: ${{ inputs.target-env}}
     env:
       my-env-value: ${{ vars.MY_ENV_VALUE || 'default value' }}
     steps:
