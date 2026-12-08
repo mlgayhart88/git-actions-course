@@ -35,7 +35,7 @@ jobs:
         run: echo "Uploading test results"
 
   include-example:
-    name: ${{ matrix.color }}-${{ matrix. shape}}-${{ matix.size }}
+    name: ${{ matrix.color }}-${{ matrix. shape}}-${{ matrix.size }}
     runs-on: ubuntu-latest
     strategy:
       matrix:
