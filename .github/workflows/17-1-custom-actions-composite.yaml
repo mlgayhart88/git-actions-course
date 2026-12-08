@@ -11,8 +11,7 @@ on:
 
 env:
   working-directory: 17-custom-actions/react-app
-  # actions-dir: /workspaces/git-actions-course/.github/actons   
-
+  
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -22,8 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4 
       - name: Setup Node and NPM Dependencies
-        uses: /mlgayhart88/git-actions-course/workspaces/git-actions-course/.github/actons/composite-cache-deps
-        # uses: ${{actions-dir}}/composite-cache-deps
+        uses: ./.github/actons/composite-cache-deps
         with:
           node-version: '24.x'
           working-dir: ${{ env.working-directory }}                 
