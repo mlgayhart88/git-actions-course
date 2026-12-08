@@ -26,10 +26,22 @@ jobs:
           node-version: ${{ matrix.node-version }}
       - name: Fail if experimental
         if: matrix.tag == 'experimental'
-        run: exit 1    
+        run: exit 0    
       - name: Perform some test
         run: |
           echo "Running tests on OS ${{ matrix.os }} and NodeJS ${{ matrix.node-version }}"
           sleep 10
       - name: Uploading test results
         run: echo "Uploading test results"
+
+  include-example:
+    name: ${{ matrix.color }}-${{ matrix. shape}}-${{ matix.size }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        color: [red, green]
+        shape: [circle, square]        
+        size: [small, large]   
+        include:
+          - color: red
+            shape: triangle
