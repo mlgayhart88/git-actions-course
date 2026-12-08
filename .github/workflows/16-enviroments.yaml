@@ -1,0 +1,22 @@
+name: 16 - Working with Enviroments
+
+on:
+  workflow_dispatch:
+    inputs: 
+      target-env:
+        type: enviroments
+        default: staging
+
+jobs:
+  echo:
+    runs-on: ubuntu-latest
+    enviroments: ${{ inputs.target-env}}
+    env:
+      my-env-value: ${{ vars.MY_ENV_VALUE || 'default value' }}
+    steps:
+      - name: Echo vars
+        run: |
+          echo "Env variable: ${{ env.my-env-value }}"
+
+
+
