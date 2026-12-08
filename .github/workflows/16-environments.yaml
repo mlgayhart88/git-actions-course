@@ -26,7 +26,7 @@ jobs:
       - name: E2E tests
         run: echo "Runing E2E"
 
-  deploy-prod:
+  deploy-prod-frontend:
     runs-on: ubuntu-latest
     needs: E2E-tests
     environment: prod
@@ -35,5 +35,26 @@ jobs:
     steps:
       - name: Echo vars
         run: |
-          echo "Deploying to prod"
+          echo "Deploying prod frontend"
+  
+  deploy-prod-backend1:
+    runs-on: ubuntu-latest
+    needs: E2E-tests
+    environment: prod
+    env:
+      my-env-value: ${{ vars.MY_ENV_VALUE || 'default value' }}
+    steps:
+      - name: Echo vars
+        run: |
+          echo "Deploying prod backend1"          
 
+  deploy-prod-backend2:
+    runs-on: ubuntu-latest
+    needs: E2E-tests
+    environment: prod
+    env:
+      my-env-value: ${{ vars.MY_ENV_VALUE || 'default value' }}
+    steps:
+      - name: Echo vars
+        run: |
+          echo "Deploying prod backend2"      
