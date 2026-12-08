@@ -1,0 +1,33 @@
+name: 17 - 1 - Custom Actions - Composite 
+run-name: 17 - 1 - Custom Actions - Composite | env - ${{ target-env }}
+       
+    run: 
+on:
+  workflow_dispatch:
+    inputs: 
+      target-env:
+        type: choice
+          - dev
+          - prod
+env:
+  working-directory: 17-custom-actions/react-app   
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run: 
+        working-directory: ${{ env.working-directory }}
+    steps:
+      - uses: actions/checkout@v4 
+      - name: Setup Node and NPM Dependencies
+        uses: ./.github/actions/composite-cache-deps
+        with:
+          node-version: 24.x
+          working-dir: ${{ env.working-directory }}                 
+      - name: test 
+        run: npm run test
+      - name: build
+        run: npm run build
+        
+        
