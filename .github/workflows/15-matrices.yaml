@@ -52,7 +52,7 @@ jobs:
           - opacity: 50
           - color: green
             shape: circle
-            size: MEDIUM
+            size: medium
         exclude:
           - color: green
             shape: circle
