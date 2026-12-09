@@ -1,13 +1,15 @@
 name: 17 - 1 - Custom Actions - Composite 
-# run-name: 17 - 1 - Custom Actions - Composite | env - ${{ target-env }}
+run-name: 17 - 1 - Custom Actions - Composite | env - ${{ inputs.target-env }}
        
 on:
   workflow_dispatch:
-    # inputs: 
-    #   target-env:
-    #     type: choice
-    #       - dev
-    #       - prod
+    inputs: 
+      target-env:
+      description: Which environment to target for dependency installation
+      type: choice
+      options: 
+        - dev
+        - prod
 
 env:
   working-directory: 17-custom-actions/react-app
@@ -24,7 +26,8 @@ jobs:
         uses: ./.github/actions/composite-cache-deps
         with:
           node-version: '24.x'
-          working-dir: ${{ env.working-directory }}                 
+          working-dir: ${{ env.working-directory }}
+          target-env: ${{ inputs.target-env }}                 
       - name: test 
         run: npm run test
       - name: build
