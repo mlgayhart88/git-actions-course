@@ -4,7 +4,7 @@ description: This action allows to cache both Node and NPM dependencies based on
 inputs:
   node-version:
     description: NodeJS version to use
-    default: 24.x
+    default: 26.x
     required: false
   working-dir:
     description: The working directory of the application
