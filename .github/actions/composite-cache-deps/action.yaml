@@ -34,4 +34,4 @@ runs:
       run: ${{ inputs.target.env == 'dev' && 'npm ci' || 'npm ci --omit=dev' }}
       shell: bash
       working-directory: ${{ inputs.working-dir }}
-    - name: Install dependencies
+
