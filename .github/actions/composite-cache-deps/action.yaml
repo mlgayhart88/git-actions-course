@@ -3,28 +3,28 @@ description: This action allows to cache both Node and NPM dependencies based on
 
 inputs:
   node-version:
-    description: NodeJS version to be
+    description: NodeJS version to be used
     default: 24.x
+    required: false
   working-dir:
     description: The working directory of the application
     default: .
     required: false
 
-runs: 
+runs:
   using: composite
   steps:
     - name: Setup NodeJS version ${{ inputs.node-version }}
-      uses: actions/setup-node@v3
+      uses: actions/setup-node@v4
       with:
         node-version: ${{ inputs.node-version }}
     - name: Cache dependencies
       id: cache
-      uses: actions/cache@v3
+      uses: actions/cache@v4
       with:
-        path: ${{ inputs-working-dir }}/node_modules
-        key: node-modules-${{ hashFiles(${{ inputs.working-dir }}/package-lock.jason') }}
+        path: ${{ inputs.-${{ hashFiles(${{ inputs.working-dir }}/package-lock.jason') }}
     - name: Install dependencies
-      if: ${{ steps.cache.output.cache-hit !+ 'true'}}
-      run: npm ci      
+      if: ${{ steps.cache.outputs.cache-hit != 'true' }}
+      run: npm ci
       shell: bash
       working-directory: ${{ inputs.working-dir }}
