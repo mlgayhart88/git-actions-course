@@ -1,9 +1,9 @@
 name: Cache Node and NPM Dependencies
-description: This action allows to cache both Node and NPM dependencies based on the package-lock.jason file.
+description: This action allows to cache both Node and NPM dependencies based on the package-lock.json file.
 
 inputs:
   node-version:
-    description: NodeJS version to be used
+    description: NodeJS version to use
     default: 24.x
     required: false
   working-dir:
@@ -22,7 +22,8 @@ runs:
       id: cache
       uses: actions/cache@v4
       with:
-        path: ${{ inputs.-${{ hashFiles(${{ inputs.working-dir }}/package-lock.jason') }}
+        path: ${{ inputs.working-dir }}/node_modules
+        key: node-modules-${{ hashFiles('${{ inputs.working-dir }}/package-lock.json')) }}
     - name: Install dependencies
       if: ${{ steps.cache.outputs.cache-hit != 'true' }}
       run: npm ci
