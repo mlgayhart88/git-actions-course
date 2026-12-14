@@ -25,5 +25,5 @@ jobs:
         uses: ./.github/actions/js-dependency-update
         with:
           base-branch: ${{ input.base-branch }}
-          target-branch: ${{ input.base-branch }}
-          working-dir: ${{ input.base-branch }}                    
+          target-branch: ${{ input.target-branch }}
+          working-dir: ${{ input.working-dir }}                    
