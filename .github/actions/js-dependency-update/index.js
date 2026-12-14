@@ -10,16 +10,34 @@ const setupGit= async () => {
 const validateBranchName = ({ branchName }) => /^[a-zA-Z0-9_\-\.\/]+$/.test(branchName);
 const validateDirectoryName = ({ dirName }) => /^[a-zA-Z0-9_\-\.\/]+$/.test(dirName);
 
+const setupLogger = ({ debug, prefix } = { debug: false, prefix: '' }) => ({
+    debug: (message) => {
+        if (debug) {
+            core.info(`DEBUG ${prefix}${prefix ? ' : ' : ''}${message}`);
+        }
+    },
+    info:(message) => {
+        core.info(`${prefix}${prefix ? ' : ' : ''}${message}`);        
+    },
+    error: (message) => {
+        core.error(`${prefix}${prefix ? ' : ' : ''}${message}`);
+    }
+});
+
 async function run() {
     const baseBranch = core.getInput('base-branch', { required: true });
     const headBranch = core.getInput('head-branch', { required: true });
     const ghToken = core.getInput('gh-token', { required: true });
     const workingDir = core.getInput('working-directory', { required: true });
+    const debug = core.getBooleanInput('debug');
+    const logger = setupLogger({ debug, prefix: '[js-dependency-update]'});
 
     const commonExecOpts = {
         cwd: workingDir
     };
     core.setSecret(ghToken);
+
+    logger.debug('Validating inputs - base-branch, head-branch, working directory');
 
     if (!validateBranchName({ branchName: baseBranch })) {
         core.setFailed('Invalid base branch name. Branch names should not include spaces or special characters')
@@ -36,9 +54,11 @@ async function run() {
         return;
     }
 
-    core.info(` [js-dependency-update] : base branch is ${baseBranch}`);
-    core.info(` [js-dependency-update] : head branch is ${headBranch}`);
-    core.info(` [js-dependency-update] : working dir is ${workingDir}`);
+    logger.debug(`Base branch is ${baseBranch}`);
+    logger.debug(`Head branch is ${headBranch}`);
+    logger.debug(`Working dir is ${workingDir}`);
+
+    logger.debug('Checking for package updates');
 
     await exec('npm update', [], {
         ...commonExecOpts,
@@ -49,8 +69,11 @@ async function run() {
     });
 
     if (gitStatus.stdout.length > 0) {
-        core.info('[js-dependency-update] : There are updates available!');
+        logger.debug('There are updates available!');
+        logger.debug('Setting up git');
         await setupGit();
+
+        logger.debug('Committing and pushing package*.json changes');
         await exec(`git checkout -b ${headBranch}`, [], {
             ...commonExecOpts,
         });
@@ -64,9 +87,13 @@ async function run() {
             ...commonExecOpts,
         });
 
+        logger.debug('Fetching octokit API');
+
         const octokit = github.getOctokit(ghToken);
 
         try {
+        logger.debug('Creating PR using head branch ${headBranch}');                    
+
         await octokit.rest.pulls.create({
             owner: github.context.repo.owner,
             repo: github.context.repo.repo,
@@ -76,12 +103,14 @@ async function run() {
             head: headBranch
         });
         } catch (e) {
-            core.error('[js-dependency-update] : Something went wrong while creating the PR. Check logs below.');
+            logger.error(
+                'Something went wrong while creating the PR. Check logs below.'
+            );
             core.setFailed(e.message);
-            core.error(e);
+            logger.error(e);
         }
     } else {
-        core.info('[js-dependency-update] : No updates available!');
+        logger.info('No updates available!');
     }
 
 /*
