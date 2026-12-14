@@ -4,8 +4,8 @@ on:
   workflow_dispatch:
     inputs:
       url:
-      type: string
-      default: 'https://www.google.com'
+        type: string
+        default: 'https://www.google.com'
 
 jobs:
   ping-url:
