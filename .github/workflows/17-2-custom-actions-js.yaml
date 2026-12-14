@@ -24,6 +24,6 @@ jobs:
       - name: Check for dependency updates
         uses: ./.github/actions/js-dependency-update
         with:
-          base-branch: ${{ input.base-branch }}
-          target-branch: ${{ input.target-branch }}
-          working-dir: ${{ input.working-dir }}                    
+          base-branch: ${{ inputs.base-branch }}
+          target-branch: ${{ inputs.target-branch }}
+          working-dir: ${{ inputs.working-dir }}                    
