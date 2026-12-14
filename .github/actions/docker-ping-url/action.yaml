@@ -3,14 +3,16 @@ description: "Ping URL until maximum trials have executed. If result is not 200 
 
 inputs:
   url:
-    description: URL to ping
+    description: URL to ping.
   max_trials:
     description: Maximum number of trials unntil actions fails
-    default: 10    
+    default: '10'  
+    required: false  
   delay:
     description: Delay in seconds between trials
-    default: 5
-
+    default: '5'
+    required: false  
+    
 runs:
   using: docker
   image: Dockerfile
