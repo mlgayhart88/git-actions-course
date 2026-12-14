@@ -14,7 +14,9 @@ on:
         type: string
         default: 17-custom-actions/react-app
 
-
+permission:
+  content: write
+  pull-requests: write
   
 jobs:
   dependency-update:
@@ -26,4 +28,5 @@ jobs:
         with:
           base-branch: ${{ inputs.base-branch }}
           target-branch: ${{ inputs.target-branch }}
-          working-dir: ${{ inputs.working-dir }}                    
+          working-dir: ${{ inputs.working-dir }}    
+          gh-token: ${{ secrets.GITHUB_TOKEN }}                
