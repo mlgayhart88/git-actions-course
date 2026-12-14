@@ -28,5 +28,5 @@ jobs:
         with:
           base-branch: ${{ inputs.base-branch }}
           target-branch: ${{ inputs.target-branch }}
-          working-dir: ${{ inputs.working-dir }}    
+          working-directory: ${{ inputs.working-dir }}
           gh-token: ${{ secrets.GITHUB_TOKEN }}                
