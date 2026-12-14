@@ -14,7 +14,7 @@ on:
         type: string
         default: 17-custom-actions/react-app
 
-permission:
+permissions:
   content: write
   pull-requests: write
   
