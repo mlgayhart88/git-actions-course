@@ -15,7 +15,7 @@ on:
         default: 17-custom-actions/react-app
       debug:
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: write
