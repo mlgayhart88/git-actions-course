@@ -9,79 +9,76 @@ async function run() {
     const baseBranch = core.getInput('base-branch', { required: true });
     const targetBranch = core.getInput('target-branch', { required: true });
     const ghToken = core.getInput('gh-token', { required: true });
-    const workingDir = core .getInput('working-directory', { required: true });
-    const debug = core.getBooleanInput('debug');
+    const workingDir = core.getInput('working-directory', { required: true });
 
     const commonExecOpts = {
         cwd: workingDir
-    }
+    };
     core.setSecret(ghToken);
 
-if (!validateBranchName({ branchName: baseBranch })) {
+    if (!validateBranchName({ branchName: baseBranch })) {
         core.setFailed('Invalid base branch name. Branch names should not include spaces or special characters')
         return;
-}
+    }
 
-if (!validateBranchName({ branchName: targetBranch })) {
-        core.setFailed('Invalid base branch name. Branch names should not include spaces or special characters')
+    if (!validateBranchName({ branchName: targetBranch })) {
+        core.setFailed('Invalid target branch name. Branch names should not include spaces or special characters')
         return;
-}
+    }
 
-if (!validateDirectoryName({ branchName: workingDir })) {
-        core.setFailed('Invalid working directory name. Branch names should not include spaces or special characters')
+    if (!validateDirectoryName({ dirName: workingDir })) {
+        core.setFailed('Invalid working directory name. Directory names should not include spaces or special characters')
         return;
-}
+    }
 
-core.info(' [js-dependency-update] : base branch is ${baseBranch}');
-core.info(' [js-dependency-update] : target branch is ${targetBranch}');
-core.info(' [js-dependency-update] : working dir is ${workingDir');
+    core.info(` [js-dependency-update] : base branch is ${baseBranch}`);
+    core.info(` [js-dependency-update] : target branch is ${targetBranch}`);
+    core.info(` [js-dependency-update] : working dir is ${workingDir}`);
 
-await exec.exec('npm update', [], {
-    ...commonExecOpts,
-});
-
-const gitStatus = await exec.getExecOutput('git status -s package*.json', [], {
-
-});
-
-if(gitStatus.stdout.lenght > 0) {
-    core.info('[js-dependency-update] : There are updates available!')
-    await exec.exec('git config --global user.name "gh-automation"');
-    await exec.exec('git config --global user.email "gh-automation@email.com"');
-    await exec.exec('git checkout -b ${target-Branch}', [], {
+    await exec.exec('npm update', [], {
         ...commonExecOpts,
     });
-    await exec.exec('git add package.json package-lock.json', [], {
+
+    const gitStatus = await exec.getExecOutput('git status -s package*.json', [], {
         ...commonExecOpts,
     });
-    await exec.exec('git commit -m "chore: update dependencies"', [], {
-        ...commonExecOpts,
-    });        
-    await exec.exec('git push -u orgin ${targetBranch} --force', [], {
-        ...commonExecOpts,
-    });     
-    
-    const octokit = github.octokit(ghToken);
 
-    try {
-        await octokit.rest.pulls.create({
-        owner: github.context.repo.owner,
-        repo: github.context.repo.repo,
-        title: 'Update NPM dependencies',
-        body: 'This pull request updates NPM packages',
-        base: baseBranch,
-        head: targetBranch
+    if (gitStatus.stdout.length > 0) {
+        core.info('[js-dependency-update] : There are updates available!');
+        await exec.exec('git config --global user.name "gh-automation"');
+        await exec.exec('git config --global user.email "gh-automation@email.com"');
+        await exec.exec(`git checkout -b ${targetBranch}`, [], {
+            ...commonExecOpts,
         });
-    } catch (e) {
-    core.error('[js-dependency-update] : Something went wrong while creating the PR. Check logs below.')
-    core.setFailed(e.message);
-     core.error(e);
-}    
+        await exec.exec('git add package.json package-lock.json', [], {
+            ...commonExecOpts,
+        });
+        await exec.exec('git commit -m "chore: update dependencies"', [], {
+            ...commonExecOpts,
+        });
+        await exec.exec(`git push -u origin ${targetBranch} --force`, [], {
+            ...commonExecOpts,
+        });
 
-} else {
-   
-core.info('[js-dependency-update] : No updates available!')
-}
+        const octokit = github.getOctokit(ghToken);
+
+        try {
+        await octokit.rest.pulls.create({
+            owner: github.context.repo.owner,
+            repo: github.context.repo.repo,
+            title: 'Update NPM dependencies',
+            body: 'This pull request updates NPM packages',
+            base: baseBranch,
+            head: targetBranch
+        });
+        } catch (e) {
+            core.error('[js-dependency-update] : Something went wrong while creating the PR. Check logs below.');
+            core.setFailed(e.message);
+            core.error(e);
+        }
+    } else {
+        core.info('[js-dependency-update] : No updates available!');
+    }
 
 /*
 [DONE] 1. Parse inputs:
@@ -95,8 +92,7 @@ core.info('[js-dependency-update] : No updates available!')
        4.1 Add and commit files to target-branch
        4.2 Create a PR to the base-branch using the octokit API
 [DONE] 5. Otherwise, conclude the custom actions
-
-/*                
+*/
 }
 
-run()
+run().catch((error) => core.setFailed(error.message));
