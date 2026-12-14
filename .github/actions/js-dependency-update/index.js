@@ -1,5 +1,5 @@
 const core = require('@actions/core');
-const { exec } = require('@actions/exec');
+const { exec, getExecOutput } = require('@actions/exec');
 const github = require('@actions/github');
 
 const validateBranchName = ({ branchName }) => /^[a-zA-Z0-9_\-\.\/]+$/.test(branchName);
@@ -35,28 +35,28 @@ async function run() {
     core.info(` [js-dependency-update] : target branch is ${targetBranch}`);
     core.info(` [js-dependency-update] : working dir is ${workingDir}`);
 
-    await exec.exec('npm update', [], {
+    await exec('npm update', [], {
         ...commonExecOpts,
     });
 
-    const gitStatus = await exec.getExecOutput('git status -s package*.json', [], {
+    const gitStatus = await getExecOutput('git status -s package*.json', [], {
         ...commonExecOpts,
     });
 
     if (gitStatus.stdout.length > 0) {
         core.info('[js-dependency-update] : There are updates available!');
-        await exec.exec('git config --global user.name "gh-automation"');
-        await exec.exec('git config --global user.email "gh-automation@email.com"');
-        await exec.exec(`git checkout -b ${targetBranch}`, [], {
+        await exec('git config --global user.name "gh-automation"');
+        await exec('git config --global user.email "gh-automation@email.com"');
+        await exec(`git checkout -b ${targetBranch}`, [], {
             ...commonExecOpts,
         });
-        await exec.exec('git add package.json package-lock.json', [], {
+        await exec('git add package.json package-lock.json', [], {
             ...commonExecOpts,
         });
-        await exec.exec('git commit -m "chore: update dependencies"', [], {
+        await exec('git commit -m "chore: update dependencies"', [], {
             ...commonExecOpts,
         });
-        await exec.exec(`git push -u origin ${targetBranch} --force`, [], {
+        await exec(`git push -u origin ${targetBranch} --force`, [], {
             ...commonExecOpts,
         });
 
