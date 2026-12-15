@@ -19,6 +19,13 @@ def ping_url(url, delay, max_trials):
         except requests.exceptions.MissingSchema:
             print(f"Invalid URL format: {url}. Make sure the URL has a valid schema (e.g., http:// or https://)")                  
             return False
+        except requests.exceptions.RequestException:
+            print(f"Website {url} is unreachable.")
+
+        trials += 1
+        if trials < max_trials:
+            print(f"Retrying in {delay} seconds...")
+            time.sleep(delay)
 
     return False
 
