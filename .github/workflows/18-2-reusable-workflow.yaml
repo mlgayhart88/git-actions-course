@@ -1,0 +1,19 @@
+name: 18 - 2 - Reusable Workflows
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+  runs-on: umbuntu-latest
+  uses: ./.github/workflows/18-1-reusable-worjkflow.yaml
+  steps:
+    pass: target-directory
+  print-outputs:
+  runs-on: umbuntu-latest
+  needs: deploy
+  steps:
+    - name: Print outputs
+      runs: |
+        echo "Build status: ${{ build status }}"  
+        echo "URL: ${{ URL }}"

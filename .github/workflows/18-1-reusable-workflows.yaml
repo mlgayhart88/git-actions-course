@@ -1,0 +1,33 @@
+name: 18 - 1 - Reusable Workflows - Reusable Definition
+
+on:
+  Workflow_call:
+    inputs:
+      target-directory:
+      type: string
+      required: 
+
+outputs:
+  build-status:
+    description: The status of the build process
+
+  url:
+    description: The url of the deployed version
+
+jobs:
+  deploy:
+  runs-on: umbuntu-latest
+  outputs:
+  steps:
+    - name: Checkout repo
+    - uses: actions/checkout@v4 
+    - name: Build
+      id: build
+      run: |
+        echo "Building using directory ${{ inputs.target-diretory }}"             
+        output:
+    - name: Deploy
+      id: deploy
+      run: |
+        echo "Deploying build artifacts"
+        output: 
