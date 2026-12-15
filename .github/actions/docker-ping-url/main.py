@@ -12,13 +12,13 @@ def ping_url(url, delay, max_trials):
             if response.status_code == 200:
                 print(f"website {url} is reachable.")
                 return True
-    except requests.ConnectionError:
-        print(f"Website {url} is unreachable. Retrying in {delay} seconds...")          
-        time.sleep(delay)
-        trials += 1
-    except request.exceptions.MissingSchema:
-        print(f"Invalid URL format: {url}. Make sure the URL has a valid schema (e.g., http:// or https://)")                  
-        return False
+        except requests.ConnectionError:
+            print(f"Website {url} is unreachable. Retrying in {delay} seconds...")          
+            time.sleep(delay)
+            trials += 1
+        except requests.exceptions.MissingSchema:
+            print(f"Invalid URL format: {url}. Make sure the URL has a valid schema (e.g., http:// or https://)")                  
+            return False
 
     return False
 
@@ -37,3 +37,4 @@ def run():
 
 
 if __name__ == "__main__":
+    run()
