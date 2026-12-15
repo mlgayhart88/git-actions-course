@@ -68,7 +68,11 @@ async function run() {
         ...commonExecOpts,
     });
 
+    let updatesAvailable = false;
+
     if (gitStatus.stdout.length > 0) {
+        updatesAvailable = true;
+
         logger.debug('There are updates available!');
         logger.debug('Setting up git');
         await setupGit();
@@ -113,6 +117,14 @@ async function run() {
         logger.info('No updates available!');
     }
 
+    logger.debug(' Setting updates-available outputs to ${updatesAvailable}');
+    core.setOutput('update-available', updatesAvailable);    
+
+}
+
+run().catch((error) => core.setFailed(error.message));
+
+
 /*
 [DONE] 1. Parse inputs:
     1.1 base-branch from which to check for updates
@@ -126,6 +138,3 @@ async function run() {
        4.2 Create a PR to the base-branch using the octokit API
 [DONE] 5. Otherwise, conclude the custom actions
 */
-}
-
-run().catch((error) => core.setFailed(error.message));
