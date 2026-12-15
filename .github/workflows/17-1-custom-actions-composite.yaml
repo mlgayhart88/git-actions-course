@@ -23,11 +23,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4 
       - name: Setup Node and NPM Dependencies
+        id: setup-deps
         uses: ./.github/actions/composite-cache-deps
         with:
           node-version: '24.x'
           working-dir: ${{ env.working-directory }}
-          target-env: ${{ inputs.target-env }}                 
+          target-env: ${{ inputs.target-env }}   
+      - name: Print setup deps output
+        run: |
+          echo "Installed dependencies: ${{ steps.setup-deps.output.installed-deps }}"
       - name: test 
         run: npm run test
       - name: build
