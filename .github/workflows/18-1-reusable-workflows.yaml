@@ -4,30 +4,35 @@ on:
   Workflow_call:
     inputs:
       target-directory:
-      type: string
-      required: 
-
-outputs:
-  build-status:
-    description: The status of the build process
+        type: string
+        required: true
+    outputs:
+      build-status:
+        description: The status of the build process
+        value: ${{ jobs.deploy.outputs.build-status }}
+      url:
+        description: The url of the deployed version
+        value: ${{ jobs.deploy.outputs.build-status }}        
 
   url:
     description: The url of the deployed version
 
 jobs:
   deploy:
-  runs-on: umbuntu-latest
-  outputs:
-  steps:
-    - name: Checkout repo
-    - uses: actions/checkout@v4 
-    - name: Build
-      id: build
-      run: |
-        echo "Building using directory ${{ inputs.target-diretory }}"             
-        output:
-    - name: Deploy
-      id: deploy
-      run: |
-        echo "Deploying build artifacts"
-        output: 
+    runs-on: umbuntu-latest
+    outputs:
+      build-status: ${{ steps.build.outputs.build-status }}
+      url: ${{ steps.deploy.outputs.url }}
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4 
+      - name: Build
+        id: build
+        run: |
+          echo "Building using directory ${{ inputs.target-diretory }}"             
+          echo "build-status-success" >> "$GITHUB_OUTPUT"
+      - name: Deploy
+        id: deploy
+        run: |
+          echo "Deploying build artifacts"
+          echo "url=https://www.google.com" >> "$GITHUB_OUTPUT"
