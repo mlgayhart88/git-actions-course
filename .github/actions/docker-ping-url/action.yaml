@@ -5,7 +5,7 @@ inputs:
   url:
     description: URL to ping.
   max_trials:
-    description: Maximum number of trials unntil actions fails
+    description: Maximum number of trials until actions fails
     default: '10'  
     required: false  
   delay:
