@@ -28,5 +28,5 @@ jobs:
         with:
           url: ${{ inputs.url }} 
           max_trials: ${{ inputs.max_trials}}         
-          deplay: ${{ inputs.delay}}                   
+          delay: ${{ inputs.delay}}
 

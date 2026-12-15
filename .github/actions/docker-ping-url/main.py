@@ -2,15 +2,16 @@ import os
 import requests
 import time
 
-def ping_url(url, delay, max_trial:
+
+def ping_url(url, delay, max_trials):
     trials = 0
 
-    while trials < max_trials
+    while trials < max_trials:
         try:
             response = requests.get(url)
             if response.status_code == 200:
                 print(f"website {url} is reachable.")
-                returen True
+                return True
     except requests.ConnectionError:
         print(f"Website {url} is unreachable. Retrying in {delay} seconds...")          
         time.sleep(delay)
@@ -19,8 +20,8 @@ def ping_url(url, delay, max_trial:
         print(f"Invalid URL format: {url}. Make sure the URL has a valid schema (e.g., http:// or https://)")                  
         return False
 
-    return False    
-            
+    return False
+
 
 def run():
     website_url = os.getenv("INPUT_URL")
@@ -32,7 +33,7 @@ def run():
     if not website_reachable:
         raise Exception(f"Website {website_url} is malformed or unreachable.")
 
-    print{f"Website {website_url} is reachable"})
+    print(f"Website {website_url} is reachable")
 
 
 if __name__ == "__main__":
