@@ -14,7 +14,7 @@ jobs:
       - name: Checkout E2E tests
         uses: actions/checkout@v7
         with:
-          repository: mlgayhart88/github-actions-course-example-e2e
+          repository: mlgayhart88/github-actions-course-example-e2e/.github/workflows/e2e.yaml
           ref: main
       - name: Setup Node
         uses: actions/setup-node@v7
