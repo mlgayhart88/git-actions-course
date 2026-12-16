@@ -1,7 +1,7 @@
 name: 18 - 1 - Reusable Workflows - Reusable Definition
 
 on:
-  Workflow_call:
+  workflow_call:
     inputs:
       target-directory:
         type: string
@@ -12,14 +12,11 @@ on:
         value: ${{ jobs.deploy.outputs.build-status }}
       url:
         description: The url of the deployed version
-        value: ${{ jobs.deploy.outputs.build-status }}        
-
-  url:
-    description: The url of the deployed version
+        value: ${{ jobs.deploy.outputs.url }}
 
 jobs:
   deploy:
-    runs-on: umbuntu-latest
+    runs-on: ubuntu-latest
     outputs:
       build-status: ${{ steps.build.outputs.build-status }}
       url: ${{ steps.deploy.outputs.url }}
@@ -29,8 +26,8 @@ jobs:
       - name: Build
         id: build
         run: |
-          echo "Building using directory ${{ inputs.target-diretory }}"             
-          echo "build-status-success" >> "$GITHUB_OUTPUT"
+          echo "Building using directory ${{ inputs.target-directory }}"
+          echo "build-status=success" >> "$GITHUB_OUTPUT"
       - name: Deploy
         id: deploy
         run: |
