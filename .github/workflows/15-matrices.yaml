@@ -9,19 +9,19 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        node-version: [18.x, 20.x, 21.x]
+        node-version: [24.x, 25.x, 26.x]
         os:
           - ubuntu-latest
           - windows-latest
         include: 
           - os: ubuntu-latest
-            node-version: 25.x
+            node-version: 26.x
           - os: ubuntu-latest
-            node-version: 21.x
+            node-version: 25.x
             tag: experimental
     steps:
       - name: Setup node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
       - name: Perform some test
