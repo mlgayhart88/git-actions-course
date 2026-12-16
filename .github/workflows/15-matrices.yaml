@@ -21,7 +21,7 @@ jobs:
             tag: experimental
     steps:
       - name: Setup node
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ matrix.node-version }}
       - name: Perform some test

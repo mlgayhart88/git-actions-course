@@ -28,7 +28,7 @@ runs:
   using: composite
   steps:
     - name: Setup NodeJS version ${{ inputs.node-version }}
-      uses: actions/setup-node@v7
+      uses: actions/setup-node@v7.2.0
       with:
         node-version: ${{ inputs.node-version }}
     - name: Cache dependencies

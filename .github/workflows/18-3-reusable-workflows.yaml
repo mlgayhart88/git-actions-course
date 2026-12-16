@@ -12,12 +12,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout E2E tests
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           repository: mlgayhart88/github-actions-course-example-e2e
           ref: main
       - name: Setup Node
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: 26.x
       - name: Install dependencies
