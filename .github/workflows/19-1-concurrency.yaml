@@ -9,15 +9,15 @@ on:
 jobs:
   ping:
     runs-on: ubuntu-latest
-  steps: 
-    - uses: actions/checkout@v7.0.1
-    - name: Ping URL
-      id: ping-url
-      uses: ./.github/actions/docker-ping-url      
-      with:
-        url: https://www.invalad-fdfsfdsds.com 
-        max_trials: 20       
-        delay: 5
+    steps: 
+      - uses: actions/checkout@v7.0.1
+      - name: Ping URL
+        id: ping-url
+        uses: ./.github/actions/docker-ping-url      
+        with:
+          url: https://www.invalad-fdfsfdsds.com 
+          max_trials: 20       
+          delay: 5
 
 
 
